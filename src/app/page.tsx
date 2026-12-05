@@ -81,7 +81,7 @@ function Logo() {
 
 function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-night/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 bg-night/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[72px] lg:px-8">
         <Logo />
         <nav className="hidden items-center gap-8 text-[15px] font-medium text-white/70 md:flex">
@@ -231,7 +231,7 @@ function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: React.
 
 function Features() {
   return (
-    <section id="fonctionnalites" className="relative scroll-mt-20 border-t border-white/[0.06]">
+    <section id="fonctionnalites" className="relative scroll-mt-20">
       <div
         className="pointer-events-none absolute left-1/4 top-1/3 h-[560px] w-[560px] -translate-x-1/2 rounded-full opacity-40 blur-[120px]"
         style={{ background: "conic-gradient(from 210deg, #7fc4bc, #c58bb4, #e5007e, #c58bb4, #7fc4bc)" }}
