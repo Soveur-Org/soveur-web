@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { DownloadButton } from "@/components/home/download-button";
 import { Icon, Stars, type IconName } from "@/components/home/icon";
-import { IconPattern } from "@/components/home/icon-pattern";
 import { SearchPhone } from "@/components/home/search-phone";
 import { StoreBadges } from "@/components/home/store-badges";
 
@@ -107,7 +106,6 @@ function Hero() {
   return (
     <section className="relative">
       <Glows />
-      <IconPattern className="text-white opacity-[0.045] [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:px-8 lg:pb-24 lg:pt-20">
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
@@ -279,7 +277,6 @@ function ForPros() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-[36px] border border-white/[0.08] bg-gradient-to-br from-[#232631] to-[#1d1f27] px-6 py-12 sm:px-12 lg:px-16 lg:py-16">
           <div className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-pink opacity-25 blur-[110px]" aria-hidden="true" />
-          <IconPattern className="text-white opacity-[0.035]" />
 
           <div className="relative grid items-center gap-12 lg:grid-cols-2">
             <div>
