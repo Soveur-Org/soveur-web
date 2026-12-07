@@ -9,17 +9,18 @@ import type {
 } from "@/app/vendor/[id]/vendor.types";
 import type { VendorTabId } from "@/app/vendor/[id]/vendor-tabs";
 
-// Les prestations n'ont plus de catégorie : elles prennent les métiers du pro
-// (affichés en haut de la page). Un seul groupe, sans titre.
-function groupServices(services: VendorService[]): ServiceCategoryGroup[] {
+// Les prestations n'ont plus de catégorie : elles prennent les métiers du pro.
+// Un seul groupe, titré avec ses métiers (sans titre s'il n'en a pas).
+function groupServices(services: VendorService[], title: string): ServiceCategoryGroup[] {
   if (services.length === 0) return [];
-  return [{ id: "all", name: "", services }];
+  return [{ id: "all", name: title, services }];
 }
 
 export function useVendorTabsData(
   vendorId: string,
   activeTab: VendorTabId,
   initialServices: VendorService[],
+  servicesTitle = "",
 ) {
   const initialServicesRef = useRef(initialServices);
   initialServicesRef.current = initialServices;
@@ -38,7 +39,10 @@ export function useVendorTabsData(
   const [reviewsError, setReviewsError] = useState<string | null>(null);
   const [reviews, setReviews] = useState<VendorReview[]>([]);
 
-  const serviceCategories = useMemo(() => groupServices(services), [services]);
+  const serviceCategories = useMemo(
+    () => groupServices(services, servicesTitle),
+    [services, servicesTitle],
+  );
 
   useEffect(() => {
     const list = initialServicesRef.current;
