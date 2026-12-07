@@ -79,11 +79,6 @@ export function VendorPageClient({
     service: VendorService;
   } | null>(null);
 
-  const tradesTitle = useMemo(
-    () => (vendor.trades ?? []).map((trade) => getTradeLabel(trade)).join(" · "),
-    [vendor.trades],
-  );
-
   const {
     servicesState,
     servicesError,
@@ -91,7 +86,7 @@ export function VendorPageClient({
     reviewsState,
     reviewsError,
     reviews,
-  } = useVendorTabsData(vendor.id, activeTab, initialServices, tradesTitle);
+  } = useVendorTabsData(vendor.id, activeTab, initialServices);
 
   const checkout = useServiceCheckout(vendor.id, selectedService);
   const router = useRouter();
